@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORA Analyzer - automatic coronary plaque analysis of CCTA</title>
+<meta name="description" content="Free desktop software for automatic coronary artery segmentation, plaque detection and stenosis grading on coronary CT angiography. Windows, macOS, Linux. Research use only.">
+<link rel="icon" href="media/icon.png">
+<style>
+:root { --accent:#1f6feb; --accent-dark:#1558c0; --ink:#1c2430; --muted:#5f6b7a; --line:#d9dee6; --soft:#f4f6f9; --warn-bg:#fff6e0; --warn-line:#e6c36a; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--ink); background:#fff; }
+a { color:var(--accent-dark); }
+img, video { max-width:100%; height:auto; display:block; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+header.nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+header.nav .wrap { display:flex; align-items:center; gap:22px; height:58px; }
+header.nav .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; color:var(--ink); text-decoration:none; margin-right:auto; }
+header.nav .brand img { width:30px; height:30px; }
+header.nav a.link { color:var(--muted); text-decoration:none; font-size:14.5px; }
+header.nav a.link:hover { color:var(--ink); }
+.btn { display:inline-block; padding:12px 22px; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; border:1px solid var(--accent); }
+.btn:hover { background:#3a82f0; }
+.btn.small { padding:7px 14px; font-size:14px; }
+.btn.ghost { background:#fff; color:var(--ink); border-color:#c3cbd6; }
+.btn.ghost:hover { background:var(--soft); }
+.hero { background:linear-gradient(180deg,#eef4ff 0%,#fff 100%); padding:64px 0 36px; text-align:center; }
+.hero h1 { font-size:44px; line-height:1.15; margin:0 0 14px; letter-spacing:-.5px; }
+.hero p.lead { font-size:19px; color:var(--muted); max-width:720px; margin:0 auto 26px; }
+.hero .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero .meta { margin-top:14px; font-size:14px; color:var(--muted); }
+.badge { display:inline-block; font-size:12.5px; font-weight:600; padding:3px 10px; border-radius:99px; background:var(--warn-bg); border:1px solid var(--warn-line); color:#7a5600; margin-bottom:18px; }
+.shot { margin:38px auto 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(28,36,48,.16); }
+section { padding:64px 0; }
+section.alt { background:var(--soft); }
+h2 { font-size:30px; margin:0 0 8px; letter-spacing:-.3px; }
+p.sub { color:var(--muted); margin:0 0 30px; max-width:760px; }
+.grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
+.card h3 { margin:0 0 6px; font-size:17px; }
+.card p { margin:0; color:var(--muted); font-size:15px; }
+.steps { counter-reset:step; }
+.steps .card { position:relative; padding-top:50px; }
+.steps .card::before { counter-increment:step; content:counter(step); position:absolute; top:16px; left:22px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+.dl { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+.dl .card { display:flex; flex-direction:column; gap:10px; }
+.dl .card.mine { border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,111,235,.14); }
+.dl .os { font-size:20px; font-weight:700; }
+.dl .speed { font-size:13px; color:var(--muted); margin-top:-4px; }
+.dl .req { font-size:14px; color:var(--muted); flex:1; }
+details { border:1px solid var(--line); border-radius:8px; background:#fff; padding:0 16px; margin-bottom:10px; }
+details summary { cursor:pointer; padding:13px 0; font-weight:600; }
+details > *:not(summary) { margin-top:0; color:#3a4656; font-size:15px; }
+details[open] { padding-bottom:10px; }
+code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; background:#eef1f5; border-radius:5px; }
+code { padding:1px 5px; }
+pre { padding:12px 14px; overflow:auto; }
+table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:15px; }
+th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#eef1f5; font-weight:600; width:190px; }
+tr:last-child td, tr:last-child th { border-bottom:none; }
+.notice { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:16px 20px; }
+.two { display:grid; gap:28px; grid-template-columns:1fr 1fr; align-items:center; }
+.two img { border:1px solid var(--line); border-radius:10px; }
+footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px; }
+@media (max-width:760px) { .hero h1 { font-size:32px; } .two { grid-template-columns:1fr; } header.nav a.link { display:none; } th { width:120px; } }
+.modal { position:fixed; inset:0; z-index:50; background:rgba(20,28,40,.55); display:none; align-items:center; justify-content:center; padding:20px; }
+.modal.open { display:flex; }
+.modal .box { background:#fff; border-radius:12px; padding:26px 28px; width:100%; max-width:460px; box-shadow:0 24px 70px rgba(0,0,0,.3); }
+.modal h3 { margin:0 0 4px; font-size:20px; }
+.modal p.hint { margin:0 0 16px; color:var(--muted); font-size:14.5px; }
+.modal label { display:block; font-size:14px; font-weight:600; margin:12px 0 4px; }
+.modal input[type=text], .modal input[type=email] { width:100%; padding:10px 12px; border:1px solid #c3cbd6; border-radius:7px; font:inherit; }
+.modal input:focus { outline:2px solid rgba(31,111,235,.35); border-color:var(--accent); }
+.modal .consent { display:flex; gap:9px; align-items:flex-start; font-weight:400; font-size:13.5px; color:#3a4656; margin-top:14px; }
+.modal .consent input { margin-top:4px; }
+.modal .row { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+.modal .error { color:#c62828; font-size:14px; min-height:20px; margin-top:10px; }
+.modal button.btn { cursor:pointer; font:inherit; font-weight:600; }
+.modal button.btn:disabled { opacity:.6; cursor:default; }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="media/icon.png" alt="">CORA Analyzer</a>
+  <a class="link" href="#demo">Demo</a>
+  <a class="link" href="#features">Features</a>
+  <a class="link" href="#download">Download</a>
+  <a class="link" href="#start">Getting started</a>
+  <a class="link" href="#faq">FAQ</a>
+  <a class="btn small" href="#download">Download</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <span class="badge">Research use only - not a medical device</span>
+  <h1>Automatic coronary plaque analysis<br>for CCTA</h1>
+  <p class="lead">Open a coronary CT angiography scan and get the coronary arteries, the plaques and their stenosis grades in a few minutes - on your own computer, free of charge.</p>
+  <div class="cta">
+    <a class="btn" id="hero-download" href="#download">Download</a>
+    <a class="btn ghost" href="#demo">Watch the demo</a>
+  </div>
+  <div class="meta"><span id="version">Latest version</span> · Windows · macOS · Linux · free</div>
+  <img class="shot" src="media/screenshot-main.png" alt="CORA Analyzer: plaque findings, curved reformations of a coronary artery and the summary per vessel" width="1700" height="1075">
+</div></div>
+
+<section id="demo"><div class="wrap">
+  <h2>See it in one minute</h2>
+  <p class="sub">From opening a scan to the list of findings and the exported report.</p>
+  <video controls preload="metadata" poster="media/screenshot-main.png" style="width:100%;aspect-ratio:1700/1014;border:1px solid var(--line);border-radius:12px;background:#000">
+    <source src="media/demo.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/demo.mp4">Download the demo video</a>.
+  </video>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Recorded with the computation on a graphics card; the 3D view is not shown in this recording.</p>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">CORA Analyzer combines the CORA deep-learning models with tools for looking at every vessel and correcting the result.</p>
+  <div class="grid">
+    <div class="card"><h3>Coronary artery segmentation</h3><p>The coronary tree is segmented by the CORA model, cleaned of pieces that are not connected to it, and its vessels are named (LM, LAD, LCx, RCA and branches).</p></div>
+    <div class="card"><h3>Plaque detection</h3><p>Calcified and non-calcified plaque is found along every vessel and listed as findings with position, length and volume.</p></div>
+    <div class="card"><h3>Stenosis grading</h3><p>Each finding gets a diameter stenosis measured against the healthy vessel and its grade (1-24, 25-49, 50-69, 70-99 %), with a summary per vessel territory.</p></div>
+    <div class="card"><h3>Curved and straightened views</h3><p>Every vessel as rotatable curved reformation, straightened view, cross-section and in the axial, coronal and sagittal planes - all linked to one cursor.</p></div>
+    <div class="card"><h3>Review and correct</h3><p>Change the grade or the plaque type of a finding, delete it, or paint a missed plaque with the brush. Your changes are kept when the analysis is repeated.</p></div>
+    <div class="card"><h3>Report and export</h3><p>One click writes a report (HTML) with pictures and a table (CSV). Findings are also saved as label maps (NIfTI) and JSON for your own analysis.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">No account, no upload: the scan never leaves your computer.</p>
+  <div class="grid steps">
+    <div class="card"><h3>Open a scan</h3><p>A NIfTI file (<code>.nii</code>, <code>.nii.gz</code>) or a folder of DICOM images of a contrast-enhanced coronary CT angiography.</p></div>
+    <div class="card"><h3>Wait for the analysis</h3><p>Segmentation, centerlines and plaque detection run by themselves: about 1-2 minutes with a graphics card, about 10 minutes without.</p></div>
+    <div class="card"><h3>Review and export</h3><p>Step through the findings, correct what you disagree with, and export the report.</p></div>
+  </div>
+  <div class="two" style="margin-top:36px">
+    <img src="media/screenshot-home.png" alt="Home page of CORA Analyzer" width="1700" height="1014">
+    <img src="media/screenshot-report.png" alt="Exported report" width="1200" height="800">
+  </div>
+</div></section>
+
+<section id="download" class="alt"><div class="wrap">
+  <h2>Download</h2>
+  <p class="sub">Free. The models (about 150 MB) are downloaded once, when the program first needs them - this needs an internet connection; afterwards the program works offline.</p>
+  <div class="notice" style="margin-bottom:18px"><b>Which version?</b> The <b>CPU version</b> computes on the processor only and is <b>slow: about 10 minutes per scan</b>. If your computer has an NVIDIA graphics card (GPU), download the <b>GPU version</b>: about 1 minute per scan.</div>
+  <div class="dl">
+    <div class="card" data-os="windows"><div class="os">Windows</div>
+      <div class="req">Windows 10 or 11, 64-bit.</div>
+      <a class="btn" data-pkg="windows-x64-gpu" data-gpu="CORA-Analyzer-windows-x64-gpu.zip" href="#">GPU version (NVIDIA) - recommended</a>
+      <div class="speed">About 1 minute per scan &middot; zip, 2.8 GB</div>
+      <a class="btn ghost" data-pkg="windows-x64" data-file="CORA-Analyzer-windows-x64-setup.exe" href="#">CPU version - slow</a>
+      <div class="speed">About 10 minutes per scan &middot; installer, 0.25 GB</div></div>
+    <div class="card" data-os="mac"><div class="os">macOS</div>
+      <div class="req">macOS 12 or newer on Apple silicon (M1 and later). The Apple graphics processor is used.</div>
+      <a class="btn" data-pkg="macos-arm64" data-file="CORA-Analyzer-macos-arm64.dmg" href="#">Download for Mac</a>
+      <div class="speed">Uses the Apple GPU &middot; disk image, 0.45 GB</div></div>
+    <div class="card" data-os="linux"><div class="os">Linux</div>
+      <div class="req">x86-64, Ubuntu 22.04 / Fedora 38 or newer (glibc 2.35+).</div>
+      <a class="btn" data-pkg="linux-x64-gpu" data-gpu="CORA-Analyzer-linux-x64-gpu.tar.gz" href="#">GPU version (NVIDIA) - recommended</a>
+      <div class="speed">About 1 minute per scan &middot; tar.gz, 3.7 GB</div>
+      <a class="btn ghost" data-pkg="linux-x64" data-file="CORA-Analyzer-linux-x64.tar.gz" href="#">CPU version - slow</a>
+      <div class="speed">About 10 minutes per scan &middot; tar.gz, 0.6 GB</div></div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>GPU version (recommended)</th><td>For computers with an NVIDIA graphics card: about 1 minute per scan. Needs a card with 4 GB of memory or more and a current driver (version 525 or newer on Linux, 528 or newer on Windows). Large download, from Hugging Face. Falls back to the processor when no card is found.</td></tr>
+    <tr><th>CPU version</th><td>Computes on the processor only - <b>slow, about 10 minutes per scan</b>. Small download; works on every computer. Choose it only if there is no NVIDIA graphics card.</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--muted);margin-top:14px">All versions and release notes: <a id="all-releases" href="#">releases on GitHub</a>.</p>
+
+  <h3 style="margin-top:34px">Installation</h3>
+  <details><summary>Windows</summary>
+    <p><b>CPU version:</b> run the downloaded <code>CORA-Analyzer-windows-x64-setup.exe</code> and follow the steps; start the program from the Start menu; remove it under <i>Settings &gt; Apps</i>. <b>GPU version:</b> unpack the zip file to a folder of your choice and start <code>CORA-Analyzer.exe</code> in it; delete the folder to remove it.</p>
+    <p>The program is not signed with a commercial certificate, so Windows may show "Windows protected your PC": choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+  <details><summary>macOS</summary>
+    <p>Open the downloaded <code>.dmg</code> and drag <b>CORA Analyzer</b> onto <b>Applications</b>. The app is not notarised by Apple: the first time, right-click (or Control-click) the app and choose <b>Open</b>, then <b>Open</b> again. If macOS still refuses, open <i>System Settings &gt; Privacy &amp; Security</i> and choose <b>Open Anyway</b>, or run in Terminal:</p>
+    <pre>xattr -dr com.apple.quarantine "/Applications/CORA Analyzer.app"</pre></details>
+  <details><summary>Linux</summary>
+    <pre>tar -xzf CORA-Analyzer-linux-x64-gpu.tar.gz      # or CORA-Analyzer-linux-x64.tar.gz (CPU version)
+cd CORA-Analyzer
+./CORA-Analyzer            # start
+./install.sh               # optional: add it to the application menu</pre>
+    <p>If it does not start, <code>./CORA-Analyzer --selftest</code> prints what is missing.</p></details>
+
+  <h3 style="margin-top:34px">System requirements</h3>
+  <table>
+    <tr><th>Memory</th><td>16 GB RAM recommended (8 GB minimum)</td></tr>
+    <tr><th>Disk</th><td>3 GB for the program and the models (CPU version); 8 GB for the GPU version</td></tr>
+    <tr><th>Processor / graphics</th><td>Any 64-bit processor of the last years. Optional: an NVIDIA graphics card with 4 GB of memory or more (with the GPU version; strongly recommended); on a Mac the Apple graphics processor is used.</td></tr>
+    <tr><th>Screen</th><td>1600 x 900 or larger</td></tr>
+    <tr><th>Images</th><td>Contrast-enhanced coronary CT angiography, slice thickness up to about 1 mm; NIfTI or DICOM</td></tr>
+  </table>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Getting started</h2>
+  <p class="sub">The program guides you on first start; this is the short version.</p>
+  <div class="grid steps">
+    <div class="card"><h3>First start</h3><p>A short welcome guide explains the intended use, downloads the models and checks your computer.</p></div>
+    <div class="card"><h3>Open CCTA</h3><p><b>Open CCTA (NIfTI)</b> or <b>Open DICOM folder</b> on the home page. Tip: keep each scan in its own folder - the results are written next to the image.</p></div>
+    <div class="card"><h3>Read the result</h3><p>The <b>Analysis</b> panel shows the number of plaques, the worst stenosis and the volumes per vessel. Click a finding to jump to it.</p></div>
+    <div class="card"><h3>Look closer</h3><p>The mouse wheel moves along the vessel, <b>Ctrl + wheel</b> zooms, the angle wheel rotates the curved view. <b>Help &gt; Tour</b> shows all of it again.</p></div>
+    <div class="card"><h3>Correct</h3><p>Select a finding to change its grade or type, press <b>Del</b> to remove it, or paint with <b>Brush</b> / <b>Smart plaque</b>.</p></div>
+    <div class="card"><h3>Export</h3><p><b>Export report</b> writes the HTML report and the CSV table. Label maps and the JSON file lie next to the image.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2>Questions and answers</h2>
+  <p class="sub"></p>
+  <details><summary>Is my data uploaded anywhere?</summary><p>No. All computation happens on your computer. The program connects to the internet only to download the model files from GitHub the first time they are needed; it has no account, no telemetry and no usage statistics.</p></details>
+  <details><summary>What does this website store about me?</summary><p>Only what you enter when you download: your institution and e-mail address, with the package you chose. No network address, no location, no time and no page views are recorded. This is used to know who uses the software and to send important notices; it is not passed on to others. To have your entry removed, write to us via the contact below.</p></details>
+  <details><summary>Can I use it for patient care?</summary><p>No. CORA Analyzer is research software. It is not a medical device, has not been cleared or approved by any authority, and must not be used for diagnosis or treatment decisions. Every automatic finding has to be reviewed by a qualified reader.</p></details>
+  <details><summary>How long does an analysis take?</summary><p>With a recent NVIDIA graphics card about 1-2 minutes per scan. On the processor alone about 10 minutes (measured on a 16-core desktop), depending on the computer. Opening the same scan again is fast: the results are kept next to the image.</p></details>
+  <details><summary>How do I use my NVIDIA graphics card?</summary><p>Download the GPU version (Windows or Linux). It contains everything needed except the driver of the card; the program picks the card automatically (<i>Analysis &gt; Settings</i> shows and changes the device). The CPU version cannot use the card.</p></details>
+  <details><summary>Which files does the program write?</summary><p>Next to the image: the coronary mask (<code>*_coronary_mask_cora.nii.gz</code>), the findings (<code>*_annotations.json</code>, <code>*_stenosis_labels.nii.gz</code>, <code>*_plaque_classes.nii.gz</code>, <code>*_stenosis_summary.csv</code>) and a cache folder. Delete them to analyse the scan from scratch.</p></details>
+  <details><summary>How accurate is it?</summary><p>The models are described in the CORA publication and repository linked below. Results depend on image quality, heart rate, calcium load and scanner; stents, bypass grafts and anomalies are outside what the models were trained for. The CAD-RADS value shown is an estimate from the stenosis grades only.</p></details>
+  <details><summary>The program does not start, or the analysis fails.</summary><p>Start it from a terminal with <code>--selftest</code> and include what it prints when you <a class="issues" href="#">report the problem on GitHub</a>. Please never attach patient images or screenshots with patient information.</p></details>
+  <details><summary>How do I remove it completely?</summary><p>Uninstall the program (see Installation), then delete the folder with the models and settings: <code>%LOCALAPPDATA%\CORA</code> (Windows), <code>~/Library/Application Support/CORA</code> (macOS) or <code>~/.local/share/CORA</code> (Linux).</p></details>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About, citation and licence</h2>
+  <p class="sub"></p>
+  <div class="notice"><b>Intended use.</b> For research and education only. Not a medical device. Not for clinical diagnosis, treatment decisions or any other patient care. The software is provided "as is", without warranty of any kind.</div>
+  <table style="margin-top:22px">
+    <tr><th>Models</th><td>CORA - coronary artery segmentation and plaque / stenosis detection: <a id="cora-link" href="https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA">github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA</a>. If you use CORA Analyzer in your research, please cite the CORA publication given there.</td></tr>
+    <tr><th>Built with</th><td>PyTorch, Qt for Python (PySide6, LGPL), pyqtgraph, PyVista / VTK, NumPy, SciPy, scikit-image, nibabel, pydicom.</td></tr>
+    <tr><th>Licence</th><td>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, version 3</a> (GPL-3.0): you may use and share it; software built on it must be published under the same licence. The licence text comes with the program (<code>LICENSE.txt</code>). Copyright &copy; 2026 Jinkui Hao, AIMP Lab.</td></tr>
+    <tr><th>Contact</th><td>Questions and bug reports: <a class="issues" href="#">GitHub issues</a>.</td></tr>
+  </table>
+</div></section>
+
+<footer><div class="wrap">CORA Analyzer · research use only - not a medical device · <a id="footer-releases" href="#">Releases</a></div></footer>
+
+<div class="modal" id="reg" role="dialog" aria-modal="true" aria-labelledby="reg-title">
+  <form class="box" id="reg-form" novalidate>
+    <h3 id="reg-title">Before you download</h3>
+    <p class="hint">Please tell us who uses CORA Analyzer. <span id="reg-pkg"></span></p>
+    <label for="reg-inst">Institution</label>
+    <input type="text" id="reg-inst" name="institution" autocomplete="organization" maxlength="200" required placeholder="University, hospital or company">
+    <label for="reg-mail">E-mail</label>
+    <input type="email" id="reg-mail" name="email" autocomplete="email" maxlength="200" required placeholder="name@institution.org">
+    <label class="consent"><input type="checkbox" id="reg-consent" required>
+      <span>I agree that my institution and e-mail address are stored by the CORA Analyzer team to know who uses the software and to send important notices about it. They are not passed on to others. I will use the software for research only.</span></label>
+    <div class="error" id="reg-error" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="reg-cancel">Cancel</button>
+      <button type="submit" class="btn" id="reg-go">Download</button>
+    </div>
+  </form>
+</div>
+
+<script>
+// The GitHub repository whose releases hold the installers ("owner/name").
+const REPO = "JinkuiH/CORA-Analyzer";
+// The Hugging Face repository that holds the packages for NVIDIA graphics cards ("owner/name").
+const HF_REPO = "JJ009299/CORA";
+// Address of the download service (download_backend/, a Cloudflare Worker), e.g. "https://cora-analyzer-downloads.NAME.workers.dev".
+// Empty: no form, the buttons download directly.
+const API = "https://cora-analyzer-downloads.download-backend.workers.dev";
+const base = "https://github.com/" + REPO;
+document.querySelectorAll("a[data-file]").forEach(a => a.href = base + "/releases/latest/download/" + a.dataset.file);
+document.querySelectorAll("a[data-gpu]").forEach(a => a.href = "https://huggingface.co/" + HF_REPO + "/resolve/main/" + a.dataset.gpu + "?download=true");
+["all-releases", "footer-releases"].forEach(id => document.getElementById(id).href = base + "/releases");
+document.querySelectorAll("a.issues").forEach(a => a.href = base + "/issues");
+// the download of the visitor's system first
+const ua = navigator.userAgent.toLowerCase();
+const os = ua.includes("win") ? "windows" : ua.includes("mac") ? "mac" : ua.includes("linux") ? "linux" : "";
+const mine = document.querySelector('.dl .card[data-os="' + os + '"]');
+if (mine) {
+  mine.classList.add("mine");
+  const hero = document.getElementById("hero-download");
+  hero.textContent = "Download for " + mine.querySelector(".os").textContent;
+  // one package (Mac): start it here; two (GPU / CPU version): go to the choice
+  if (mine.querySelectorAll("a[data-pkg]").length === 1) hero.href = mine.querySelector("a").href;
+}
+// version of the latest release that holds installers (the page works without it)
+fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=20").then(r => r.ok ? r.json() : []).then(list => {
+  const rel = list.find(r => !r.draft && !r.prerelease && r.assets.some(a => a.name.startsWith("CORA-Analyzer-")));
+  if (!rel) return;
+  document.getElementById("version").dataset.tag = rel.tag_name;
+  document.getElementById("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + " (" + rel.published_at.slice(0, 10) + ")";
+  document.querySelectorAll("a[data-file]").forEach(a => {
+    const asset = rel.assets.find(x => x.name === a.dataset.file);
+    if (asset) { a.href = asset.browser_download_url; a.textContent += " (" + Math.round(asset.size / 1048576) + " MB)"; }
+  });
+}).catch(() => {});
+// ---- registration before the download, page-view count
+const reg = document.getElementById("reg"), form = document.getElementById("reg-form"), err = document.getElementById("reg-error");
+let wanted = null;
+function openForm(a) {
+  wanted = a;
+  document.getElementById("reg-pkg").textContent = "Package: " + a.closest(".card").querySelector(".os").textContent + " - " + a.textContent.replace(/\s*\(.*\)$/, "") + ".";
+  try {
+    const saved = JSON.parse(localStorage.getItem("cora-reg") || "{}");
+    document.getElementById("reg-inst").value = saved.institution || "";
+    document.getElementById("reg-mail").value = saved.email || "";
+  } catch (e) {}
+  err.textContent = "";
+  reg.classList.add("open");
+  document.getElementById(document.getElementById("reg-inst").value ? "reg-consent" : "reg-inst").focus();
+}
+const closeForm = () => reg.classList.remove("open");
+if (API) {
+  document.querySelectorAll("a[data-pkg]").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); openForm(a); }));
+  document.getElementById("hero-download").addEventListener("click", ev => {
+    const all = mine ? mine.querySelectorAll("a[data-pkg]") : [];
+    if (all.length === 1) { ev.preventDefault(); openForm(all[0]); }
+  });
+  document.getElementById("reg-cancel").addEventListener("click", closeForm);
+  reg.addEventListener("click", ev => { if (ev.target === reg) closeForm(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeForm(); });
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const institution = document.getElementById("reg-inst").value.trim(), email = document.getElementById("reg-mail").value.trim();
+    if (institution.length < 2) { err.textContent = "Please give your institution."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please give a valid e-mail address."; return; }
+    if (!document.getElementById("reg-consent").checked) { err.textContent = "Please confirm the notice below the form."; return; }
+    const go = document.getElementById("reg-go");
+    go.disabled = true; go.textContent = "Starting...";
+    try {
+      const r = await fetch(API + "/api/download", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ institution, email, package: wanted.dataset.pkg, version: document.getElementById("version").dataset.tag || "", consent: true }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "The download could not be started.");
+      try { localStorage.setItem("cora-reg", JSON.stringify({ institution, email })); } catch (e) {}
+      closeForm();
+      window.location.href = d.url;
+    } catch (e) {
+      err.textContent = e instanceof TypeError ? "The download service cannot be reached. Please check your connection and try again." : e.message;
+    } finally {
+      go.disabled = false; go.textContent = "Download";
+    }
+  });
+}
+</script>
+</body>
+</html>

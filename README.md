@@ -1,0 +1,23 @@
+# CORA Analyzer
+
+Automatic coronary plaque analysis of coronary CT angiography (CCTA) on your own computer: coronary artery
+segmentation, plaque detection (calcified / non-calcified), stenosis grading, curved and straightened views of every
+vessel, correction tools and a report. It uses the [CORA](https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA) models.
+
+**Research use only. Not a medical device. Not for diagnosis or treatment decisions.**
+
+## Download
+
+Installers for Windows, macOS and Linux, a demo and the instructions:
+**https://jinkuih.github.io/CORA-Analyzer/**
+
+Questions and bug reports: please open an [issue](https://github.com/JinkuiH/CORA-Analyzer/issues).
+
+## Citation
+
+If you use CORA Analyzer in your research, please cite the CORA publication given in the
+[CORA repository](https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA).
+
+## Licence
+
+GNU General Public License, version 3 (GPL-3.0) - see [LICENSE](LICENSE).
