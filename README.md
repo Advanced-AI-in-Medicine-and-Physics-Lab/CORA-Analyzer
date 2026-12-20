@@ -20,4 +20,5 @@ If you use CORA Analyzer in your research, please cite the CORA publication give
 
 ## Licence
 
-GNU General Public License, version 3 (GPL-3.0) - see [LICENSE](LICENSE).
+Free for non-commercial research and teaching. Any commercial use requires prior written permission of the
+copyright holder - see [LICENSE](LICENSE). Copyright (c) 2026 Jinkui Hao, AIMP Lab. All rights reserved.
