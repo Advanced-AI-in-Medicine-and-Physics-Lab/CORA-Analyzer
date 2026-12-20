@@ -85,6 +85,7 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top"><img src="media/icon.png" alt="">CORA Analyzer</a>
+  <a class="link" href="#demo">Demo</a>
   <a class="link" href="#features">Features</a>
   <a class="link" href="#download">Download</a>
   <a class="link" href="#start">Getting started</a>
@@ -95,13 +96,24 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
 <div class="hero" id="top"><div class="wrap">
   <span class="badge">Research use only - not a medical device</span>
   <h1>Automatic coronary plaque analysis<br>for CCTA</h1>
-  <p class="lead">Open a coronary CT angiography scan and get the coronary arteries, the plaques and their stenosis grades in a few minutes - on your own computer, free of charge.</p>
+  <p class="lead">Open a coronary CT angiography scan and get the coronary arteries, the plaques and their stenosis grades in a few minutes - on your own computer, free of charge. It also works as an AI-assisted annotation tool: the models propose the labels, you correct them.</p>
   <div class="cta">
     <a class="btn" id="hero-download" href="#download">Download</a>
+    <a class="btn ghost" href="#demo">Watch the demo</a>
   </div>
   <div class="meta"><span id="version">Latest version</span> · Windows · macOS · Linux · free</div>
-  <img class="shot" src="media/screenshot-main.png" alt="CORA Analyzer: plaque findings, curved reformations of a coronary artery and the summary per vessel" width="1700" height="1075">
+  <img class="shot" src="media/screenshot-main.png" alt="CORA Analyzer: plaque findings, curved reformations of a coronary artery and the summary per vessel" width="1700" height="1000">
 </div></div>
+
+<section id="demo"><div class="wrap">
+  <h2>See it in one minute</h2>
+  <p class="sub">From opening a scan to the list of findings and the exported report.</p>
+  <video controls preload="metadata" poster="media/screenshot-main.png" style="width:100%;aspect-ratio:1700/1014;border:1px solid var(--line);border-radius:12px;background:#000">
+    <source src="media/demo.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/demo.mp4">Download the demo video</a>.
+  </video>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Recorded with the computation on a graphics card; the 3D view is not shown in this recording.</p>
+</div></section>
 
 <section id="features" class="alt"><div class="wrap">
   <h2>What it does</h2>
@@ -112,6 +124,7 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
     <div class="card"><h3>Stenosis grading</h3><p>Each finding gets a diameter stenosis measured against the healthy vessel and its grade (1-24, 25-49, 50-69, 70-99 %), with a summary per vessel territory.</p></div>
     <div class="card"><h3>Curved and straightened views</h3><p>Every vessel as rotatable curved reformation, straightened view, cross-section and in the axial, coronal and sagittal planes - all linked to one cursor.</p></div>
     <div class="card"><h3>Review and correct</h3><p>Change the grade or the plaque type of a finding, delete it, or paint a missed plaque with the brush. Your changes are kept when the analysis is repeated.</p></div>
+    <div class="card"><h3>AI-assisted annotation</h3><p>Use it to label coronary plaque and stenosis for your own data sets: the models make the first proposal, you correct it with the brush, interval and smart-plaque tools, and the result is saved as label maps (NIfTI), boxes and JSON.</p></div>
     <div class="card"><h3>Report and export</h3><p>One click writes a report (HTML) with pictures and a table (CSV). Findings are also saved as label maps (NIfTI) and JSON for your own analysis.</p></div>
   </div>
 </div></section>
@@ -125,7 +138,7 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
     <div class="card"><h3>Review and export</h3><p>Step through the findings, correct what you disagree with, and export the report.</p></div>
   </div>
   <div class="two" style="margin-top:36px">
-    <img src="media/screenshot-home.png" alt="Home page of CORA Analyzer" width="1700" height="1014">
+    <img src="media/screenshot-home.png" alt="Home page of CORA Analyzer" width="1700" height="1000">
     <img src="media/screenshot-report.png" alt="Exported report" width="1200" height="800">
   </div>
 </div></section>
