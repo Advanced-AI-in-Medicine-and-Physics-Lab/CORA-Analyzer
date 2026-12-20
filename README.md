@@ -9,9 +9,9 @@ vessel, correction tools and a report. It uses the [CORA](https://github.com/Adv
 ## Download
 
 Installers for Windows, macOS and Linux, a demo and the instructions:
-**https://jinkuih.github.io/CORA-Analyzer/**
+**https://advanced-ai-in-medicine-and-physics-lab.github.io/CORA-Analyzer/**
 
-Questions and bug reports: please open an [issue](https://github.com/JinkuiH/CORA-Analyzer/issues).
+Questions and bug reports: please open an [issue](https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA-Analyzer/issues).
 
 ## Citation
 
