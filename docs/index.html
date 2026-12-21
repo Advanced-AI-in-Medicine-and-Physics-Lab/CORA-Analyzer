@@ -203,6 +203,9 @@ cd CORA-Analyzer
   <h2>What's new</h2>
   <p class="sub">The version is part of the name of every package, and is shown in the program under Help &gt; About.</p>
   <div class="grid" style="grid-template-columns:1fr">
+    <div class="card"><h3>Version 0.2.3 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 21, 2026</span></h3><ul>
+      <li>Text files in the folder of a scan are no longer read or shown.</li>
+    </ul></div>
     <div class="card"><h3>Version 0.2.2 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 21, 2026</span></h3><ul>
       <li>Fixes for the download of the models on macOS, for updates on Windows, and for the welcome pages.</li>
     </ul></div>
@@ -287,7 +290,7 @@ const HF_REPO = "JJ009299/CORA";
 // Empty: no form, the buttons download directly.
 const API = "https://cora-analyzer-downloads.download-backend.workers.dev";
 // The released version: the packages carry it in their names (CORA-Analyzer-0.2.1-windows-x64-setup.exe).
-const VERSION = "0.2.2";
+const VERSION = "0.2.3";
 const pkgName = suffix => "CORA-Analyzer-" + VERSION + "-" + suffix;
 const base = "https://github.com/" + REPO;
 document.querySelectorAll("a[data-file]").forEach(a => a.href = base + "/releases/download/v" + VERSION + "/" + pkgName(a.dataset.file));
