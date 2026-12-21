@@ -40,6 +40,8 @@ p.sub { color:var(--muted); margin:0 0 30px; max-width:760px; }
 .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
 .card h3 { margin:0 0 6px; font-size:17px; }
 .card p { margin:0; color:var(--muted); font-size:15px; }
+.card ul { margin:0; padding-left:20px; color:var(--muted); font-size:15px; }
+.card li { margin:4px 0; }
 .steps { counter-reset:step; }
 .steps .card { position:relative; padding-top:50px; }
 .steps .card::before { counter-increment:step; content:counter(step); position:absolute; top:16px; left:22px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
@@ -88,6 +90,7 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
   <a class="link" href="#demo">Demo</a>
   <a class="link" href="#features">Features</a>
   <a class="link" href="#download">Download</a>
+  <a class="link" href="#news">What's new</a>
   <a class="link" href="#start">Getting started</a>
   <a class="link" href="#faq">FAQ</a>
   <a class="btn small" href="#download">Download</a>
@@ -150,19 +153,19 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
   <div class="dl">
     <div class="card" data-os="windows"><div class="os">Windows</div>
       <div class="req">Windows 10 or 11, 64-bit.</div>
-      <a class="btn" data-pkg="windows-x64-gpu" data-gpu="CORA-Analyzer-windows-x64-gpu.zip" href="#">GPU version (NVIDIA) - recommended</a>
+      <a class="btn" data-pkg="windows-x64-gpu" data-gpu="windows-x64-gpu.zip" href="#">GPU version (NVIDIA) - recommended</a>
       <div class="speed">About 1 minute per scan &middot; zip, 2.8 GB</div>
-      <a class="btn ghost" data-pkg="windows-x64" data-file="CORA-Analyzer-windows-x64-setup.exe" href="#">CPU version - slow</a>
+      <a class="btn ghost" data-pkg="windows-x64" data-file="windows-x64-setup.exe" href="#">CPU version - slow</a>
       <div class="speed">About 10 minutes per scan &middot; installer, 0.25 GB</div></div>
     <div class="card" data-os="mac"><div class="os">macOS</div>
       <div class="req">macOS 12 or newer on Apple silicon (M1 and later). The Apple graphics processor is used.</div>
-      <a class="btn" data-pkg="macos-arm64" data-file="CORA-Analyzer-macos-arm64.dmg" href="#">Download for Mac</a>
+      <a class="btn" data-pkg="macos-arm64" data-file="macos-arm64.dmg" href="#">Download for Mac</a>
       <div class="speed">Uses the Apple GPU &middot; disk image, 0.45 GB</div></div>
     <div class="card" data-os="linux"><div class="os">Linux</div>
       <div class="req">x86-64, Ubuntu 22.04 / Fedora 38 or newer (glibc 2.35+).</div>
-      <a class="btn" data-pkg="linux-x64-gpu" data-gpu="CORA-Analyzer-linux-x64-gpu.tar.gz" href="#">GPU version (NVIDIA) - recommended</a>
+      <a class="btn" data-pkg="linux-x64-gpu" data-gpu="linux-x64-gpu.tar.gz" href="#">GPU version (NVIDIA) - recommended</a>
       <div class="speed">About 1 minute per scan &middot; tar.gz, 3.7 GB</div>
-      <a class="btn ghost" data-pkg="linux-x64" data-file="CORA-Analyzer-linux-x64.tar.gz" href="#">CPU version - slow</a>
+      <a class="btn ghost" data-pkg="linux-x64" data-file="linux-x64.tar.gz" href="#">CPU version - slow</a>
       <div class="speed">About 10 minutes per scan &middot; tar.gz, 0.6 GB</div></div>
   </div>
   <table style="margin-top:18px">
@@ -195,7 +198,26 @@ cd CORA-Analyzer
   </table>
 </div></section>
 
-<section id="start"><div class="wrap">
+<section id="news"><div class="wrap">
+  <h2>What's new</h2>
+  <p class="sub">The version is part of the name of every package, and is shown in the program under Help &gt; About.</p>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card"><h3>Version 0.2.1 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 21, 2026</span></h3><ul>
+      <li><b>Fixed (macOS):</b> the models could not be downloaded on first start ("certificate verify failed"). If you have 0.2.0 on a Mac, please install this version.</li>
+      <li>The packages now carry the version in their file names.</li>
+    </ul></div>
+    <div class="card"><h3>Version 0.2.0 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 20, 2026</span></h3><ul>
+      <li>Findings are listed by their kind of plaque: soft plaque, calcified plaque, mixed plaque.</li>
+      <li>The panels at the left and right fold away with a small triangle (or F8 / F9), which leaves more room for the vessel views.</li>
+      <li>A slider under the axial, coronal and sagittal views to move through the slices.</li>
+      <li>The window fits small screens: toolbars wrap, and the window stays usable (minimise, move, close) while a scan is analysed.</li>
+      <li>More room for the pictures: no axis ticks on the vessel views, no duplicate buttons in the toolbar.</li>
+      <li>New licence: free for non-commercial research and teaching; commercial use requires permission.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="start" class="alt"><div class="wrap">
   <h2>Getting started</h2>
   <p class="sub">The program guides you on first start; this is the short version.</p>
   <div class="grid steps">
@@ -208,7 +230,7 @@ cd CORA-Analyzer
   </div>
 </div></section>
 
-<section id="faq" class="alt"><div class="wrap">
+<section id="faq"><div class="wrap">
   <h2>Questions and answers</h2>
   <p class="sub"></p>
   <details><summary>Is my data uploaded anywhere?</summary><p>No. All computation happens on your computer. The program connects to the internet only to download the model files from GitHub the first time they are needed; it has no account, no telemetry and no usage statistics.</p></details>
@@ -222,7 +244,7 @@ cd CORA-Analyzer
   <details><summary>How do I remove it completely?</summary><p>Uninstall the program (see Installation), then delete the folder with the models and settings: <code>%LOCALAPPDATA%\CORA</code> (Windows), <code>~/Library/Application Support/CORA</code> (macOS) or <code>~/.local/share/CORA</code> (Linux).</p></details>
 </div></section>
 
-<section id="about"><div class="wrap">
+<section id="about" class="alt"><div class="wrap">
   <h2>About, citation and licence</h2>
   <p class="sub"></p>
   <div class="notice"><b>Intended use.</b> For research and education only. Not a medical device. Not for clinical diagnosis, treatment decisions or any other patient care. The software is provided "as is", without warranty of any kind.</div>
@@ -262,9 +284,13 @@ const HF_REPO = "JJ009299/CORA";
 // Address of the download service (download_backend/, a Cloudflare Worker), e.g. "https://cora-analyzer-downloads.NAME.workers.dev".
 // Empty: no form, the buttons download directly.
 const API = "https://cora-analyzer-downloads.download-backend.workers.dev";
+// The released version: the packages carry it in their names (CORA-Analyzer-0.2.1-windows-x64-setup.exe).
+const VERSION = "0.2.1";
+const pkgName = suffix => "CORA-Analyzer-" + VERSION + "-" + suffix;
 const base = "https://github.com/" + REPO;
-document.querySelectorAll("a[data-file]").forEach(a => a.href = base + "/releases/latest/download/" + a.dataset.file);
-document.querySelectorAll("a[data-gpu]").forEach(a => a.href = "https://huggingface.co/" + HF_REPO + "/resolve/main/" + a.dataset.gpu + "?download=true");
+document.querySelectorAll("a[data-file]").forEach(a => a.href = base + "/releases/download/v" + VERSION + "/" + pkgName(a.dataset.file));
+document.getElementById("version").textContent = "Version " + VERSION;
+document.querySelectorAll("a[data-gpu]").forEach(a => a.href = "https://huggingface.co/" + HF_REPO + "/resolve/main/" + pkgName(a.dataset.gpu) + "?download=true");
 ["all-releases", "footer-releases"].forEach(id => document.getElementById(id).href = base + "/releases");
 document.querySelectorAll("a.issues").forEach(a => a.href = base + "/issues");
 // the download of the visitor's system first
@@ -280,12 +306,12 @@ if (mine) {
 }
 // version of the latest release that holds installers (the page works without it)
 fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=20").then(r => r.ok ? r.json() : []).then(list => {
-  const rel = list.find(r => !r.draft && !r.prerelease && r.assets.some(a => a.name.startsWith("CORA-Analyzer-")));
+  const rel = list.find(r => r.tag_name === "v" + VERSION);
   if (!rel) return;
   document.getElementById("version").dataset.tag = rel.tag_name;
   document.getElementById("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + " (" + rel.published_at.slice(0, 10) + ")";
   document.querySelectorAll("a[data-file]").forEach(a => {
-    const asset = rel.assets.find(x => x.name === a.dataset.file);
+    const asset = rel.assets.find(x => x.name === pkgName(a.dataset.file));
     if (asset) { a.href = asset.browser_download_url; a.textContent += " (" + Math.round(asset.size / 1048576) + " MB)"; }
   });
 }).catch(() => {});
