@@ -18,6 +18,7 @@ header.nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94
 header.nav .wrap { display:flex; align-items:center; gap:22px; height:58px; }
 header.nav .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; color:var(--ink); text-decoration:none; margin-right:auto; }
 header.nav .brand img { width:30px; height:30px; }
+header.nav select#lang { font:inherit; font-size:13.5px; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
 header.nav a.link { color:var(--muted); text-decoration:none; font-size:14.5px; }
 header.nav a.link:hover { color:var(--ink); }
 .btn { display:inline-block; padding:12px 22px; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; border:1px solid var(--accent); }
@@ -93,6 +94,7 @@ footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--mute
   <a class="link" href="#news">What's new</a>
   <a class="link" href="#start">Getting started</a>
   <a class="link" href="#faq">FAQ</a>
+  <select id="lang" aria-label="Language" title="Language"></select>
   <a class="btn small" href="#download">Download</a>
 </div></header>
 
@@ -204,6 +206,9 @@ cd CORA-Analyzer
   <p class="sub">The version is part of the name of every package, and is shown in the program under Help &gt; About.</p>
   <div class="grid" style="grid-template-columns:1fr">
     <div class="card"><h3>Version 0.2.3 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 21, 2026</span></h3><ul>
+      <li>The program in 10 languages (Help &gt; Language): English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語, 한국어, Português, Русский.</li>
+      <li>Toolbar in sections by function; the parts of the left column fold away.</li>
+      <li>Vessel views: right-drag zooms; the diameter profile is shown from the start, and a click in it moves the cursor there.</li>
       <li>Text files in the folder of a scan are no longer read or shown.</li>
     </ul></div>
     <div class="card"><h3>Version 0.2.2 <span style="font-weight:400;color:var(--muted);font-size:14px">- December 21, 2026</span></h3><ul>
@@ -282,6 +287,47 @@ cd CORA-Analyzer
 </div>
 
 <script>
+// ---- languages: the page is written in English; another language is a file lang/<code>.json {English: translation}
+// (keys: the HTML of a paragraph / heading / button with its inline tags, blanks collapsed; and the texts of this script)
+const LANGS = { en: "English", zh_CN: "简体中文", zh_TW: "繁體中文", es: "Español", fr: "Français", de: "Deutsch", ja: "日本語", ko: "한국어", pt: "Português", ru: "Русский" };
+let DICT = {};
+const T = s => DICT[s] || s;
+const INLINE = new Set(["A", "B", "I", "EM", "STRONG", "CODE", "SPAN", "BR", "SMALL", "SUP", "SUB", "U"]);
+const norm = h => h.replace(/\s+/g, " ").trim();
+// the blocks of text of a document: elements that hold text and only inline elements
+function blocks(root, found = []) {
+  for (const el of root.children) {
+    if (el.matches("script, style, video, select")) continue;
+    const kids = [...el.children];
+    if (kids.every(k => INLINE.has(k.tagName)) && /[A-Za-z]{2}/.test(el.textContent)) found.push(el); else blocks(el, found);
+  }
+  return found;
+}
+function translatePage() {
+  for (const el of blocks(document.body)) { const t = DICT[norm(el.innerHTML)]; if (t) el.innerHTML = t; }
+  for (const el of document.querySelectorAll("[alt], [placeholder], [title]"))
+    for (const at of ["alt", "placeholder", "title"]) if (el.getAttribute(at) && DICT[el.getAttribute(at)]) el.setAttribute(at, DICT[el.getAttribute(at)]);
+  document.title = T(document.title);
+}
+async function chooseLanguage() {
+  let code = new URLSearchParams(location.search).get("lang");
+  try { code = code || localStorage.getItem("cora-lang"); } catch (e) {}
+  if (!LANGS[code]) code = "en";
+  const box = document.getElementById("lang");
+  for (const [c, name] of Object.entries(LANGS)) box.add(new Option(name, c, false, c === code));
+  box.addEventListener("change", () => {
+    try { localStorage.setItem("cora-lang", box.value); } catch (e) {}
+    const u = new URL(location.href);
+    if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); location.replace(u.pathname + u.search + u.hash); } else location.reload();
+  });
+  if (code !== "en") {
+    try { DICT = await (await fetch("lang/" + code + ".json")).json(); } catch (e) { DICT = {}; }
+    document.documentElement.lang = code.replace("_", "-");
+    translatePage();
+  }
+}
+async function start() {
+await chooseLanguage();
 // The GitHub repository whose releases hold the installers ("owner/name").
 const REPO = "Advanced-AI-in-Medicine-and-Physics-Lab/CORA-Analyzer";
 // The Hugging Face repository that holds the packages for NVIDIA graphics cards ("owner/name").
@@ -294,7 +340,7 @@ const VERSION = "0.2.3";
 const pkgName = suffix => "CORA-Analyzer-" + VERSION + "-" + suffix;
 const base = "https://github.com/" + REPO;
 document.querySelectorAll("a[data-file]").forEach(a => a.href = base + "/releases/download/v" + VERSION + "/" + pkgName(a.dataset.file));
-document.getElementById("version").textContent = "Version " + VERSION;
+document.getElementById("version").textContent = T("Version {0}").replace("{0}", VERSION);
 document.querySelectorAll("a[data-gpu]").forEach(a => a.href = "https://huggingface.co/" + HF_REPO + "/resolve/main/" + pkgName(a.dataset.gpu) + "?download=true");
 ["all-releases", "footer-releases"].forEach(id => document.getElementById(id).href = base + "/releases");
 document.querySelectorAll("a.issues").forEach(a => a.href = base + "/issues");
@@ -305,7 +351,7 @@ const mine = document.querySelector('.dl .card[data-os="' + os + '"]');
 if (mine) {
   mine.classList.add("mine");
   const hero = document.getElementById("hero-download");
-  hero.textContent = "Download for " + mine.querySelector(".os").textContent;
+  hero.textContent = T("Download for {0}").replace("{0}", mine.querySelector(".os").textContent);
   // one package (Mac): start it here; two (GPU / CPU version): go to the choice
   if (mine.querySelectorAll("a[data-pkg]").length === 1) hero.href = mine.querySelector("a").href;
 }
@@ -314,7 +360,7 @@ fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=20").then(r =
   const rel = list.find(r => r.tag_name === "v" + VERSION);
   if (!rel) return;
   document.getElementById("version").dataset.tag = rel.tag_name;
-  document.getElementById("version").textContent = "Version " + rel.tag_name.replace(/^v/, "") + " (" + rel.published_at.slice(0, 10) + ")";
+  document.getElementById("version").textContent = T("Version {0}").replace("{0}", rel.tag_name.replace(/^v/, "")) + " (" + rel.published_at.slice(0, 10) + ")";
   document.querySelectorAll("a[data-file]").forEach(a => {
     const asset = rel.assets.find(x => x.name === pkgName(a.dataset.file));
     if (asset) { a.href = asset.browser_download_url; a.textContent += " (" + Math.round(asset.size / 1048576) + " MB)"; }
@@ -325,7 +371,7 @@ const reg = document.getElementById("reg"), form = document.getElementById("reg-
 let wanted = null;
 function openForm(a) {
   wanted = a;
-  document.getElementById("reg-pkg").textContent = "Package: " + a.closest(".card").querySelector(".os").textContent + " - " + a.textContent.replace(/\s*\(.*\)$/, "") + ".";
+  document.getElementById("reg-pkg").textContent = T("Package: {0}").replace("{0}", a.closest(".card").querySelector(".os").textContent + " - " + a.textContent.replace(/\s*\(.*\)$/, ""));
   try {
     const saved = JSON.parse(localStorage.getItem("cora-reg") || "{}");
     document.getElementById("reg-inst").value = saved.institution || "";
@@ -348,26 +394,28 @@ if (API) {
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
     const institution = document.getElementById("reg-inst").value.trim(), email = document.getElementById("reg-mail").value.trim();
-    if (institution.length < 2) { err.textContent = "Please give your institution."; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Please give a valid e-mail address."; return; }
-    if (!document.getElementById("reg-consent").checked) { err.textContent = "Please confirm the notice below the form."; return; }
+    if (institution.length < 2) { err.textContent = T("Please give your institution."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = T("Please give a valid e-mail address."); return; }
+    if (!document.getElementById("reg-consent").checked) { err.textContent = T("Please confirm the notice below the form."); return; }
     const go = document.getElementById("reg-go");
-    go.disabled = true; go.textContent = "Starting...";
+    go.disabled = true; go.textContent = T("Starting...");
     try {
       const r = await fetch(API + "/api/download", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ institution, email, package: wanted.dataset.pkg, version: document.getElementById("version").dataset.tag || "", consent: true }) });
       const d = await r.json();
-      if (!r.ok) throw new Error(d.error || "The download could not be started.");
+      if (!r.ok) throw new Error(T(d.error || "The download could not be started."));
       try { localStorage.setItem("cora-reg", JSON.stringify({ institution, email })); } catch (e) {}
       closeForm();
       window.location.href = d.url;
     } catch (e) {
-      err.textContent = e instanceof TypeError ? "The download service cannot be reached. Please check your connection and try again." : e.message;
+      err.textContent = e instanceof TypeError ? T("The download service cannot be reached. Please check your connection and try again.") : e.message;
     } finally {
-      go.disabled = false; go.textContent = "Download";
+      go.disabled = false; go.textContent = T("Download");
     }
   });
 }
+}
+start();
 </script>
 </body>
 </html>
